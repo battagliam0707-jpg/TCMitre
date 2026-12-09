@@ -1205,16 +1205,16 @@
       if (wrapper) wrapper.classList.toggle('argenmap-contrast', isArgenmap);
       if (card && title && desc) {
         if (isArgenmap) {
-          card.className = 'absolute top-14 left-2.5 z-[500] bg-[#0b1120] border-2 border-[#fbbf24] rounded-xl px-2.5 py-1.5 max-w-[235px] pointer-events-none shadow-[0_8px_24px_rgba(0,0,0,0.9)] transition-all duration-200';
+          card.className = 'absolute top-2.5 left-14 z-[500] bg-[#0b1120] border-2 border-[#fbbf24] rounded-xl px-2.5 py-1.5 max-w-[235px] pointer-events-none shadow-[0_8px_24px_rgba(0,0,0,0.9)] transition-all duration-200';
           title.className = 'flex items-center gap-1.5 text-[10.5px] font-extrabold text-[#fbbf24] leading-tight';
           desc.className = 'text-[9.5px] text-white mt-0.5';
         } else {
-          card.className = 'absolute top-14 left-2.5 z-[500] bg-slate-950/88 backdrop-blur-md border border-amber-500/45 rounded-xl px-2.5 py-1.5 max-w-[235px] pointer-events-none shadow-xl transition-all duration-200';
+          card.className = 'absolute top-2.5 left-14 z-[500] bg-slate-950/88 backdrop-blur-md border border-amber-500/45 rounded-xl px-2.5 py-1.5 max-w-[235px] pointer-events-none shadow-xl transition-all duration-200';
           title.className = 'flex items-center gap-1.5 text-[10.5px] font-extrabold text-amber-300 leading-tight';
           desc.className = 'text-[9.5px] text-slate-300 mt-0.5';
         }
       }
-
+    }
       const selTop = document.getElementById('basemap-select-top');
       if (selTop && selTop.value !== key) selTop.value = key;
 
