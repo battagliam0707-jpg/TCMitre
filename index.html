@@ -1201,6 +1201,13 @@
   const title = document.getElementById('bridge-floating-title');
   const desc = document.getElementById('bridge-floating-desc');
 
+  function applyBasemapContrastTheme(key) {
+  const isArgenmap = key === 'ignArgenmap';
+  const wrapper = document.getElementById('map-wrapper');
+  const card = document.getElementById('bridge-floating-card');
+  const title = document.getElementById('bridge-floating-title');
+  const desc = document.getElementById('bridge-floating-desc');
+
   if (wrapper) wrapper.classList.toggle('argenmap-contrast', isArgenmap);
   if (card && title && desc) {
     if (isArgenmap) {
@@ -1215,18 +1222,8 @@
   }
 }
 
-      const selTop = document.getElementById('basemap-select-top');
-      if (selTop && selTop.value !== key) selTop.value = key;
-
-      document.querySelectorAll('.basemap-opt-btn').forEach((btn) => {
-        const active = btn.dataset.basemapBtn === key;
-        btn.className = active
-          ? 'basemap-opt-btn min-h-[44px] px-3 rounded-xl text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/50 cursor-pointer'
-          : 'basemap-opt-btn min-h-[44px] px-3 rounded-xl text-xs font-bold bg-slate-950 text-slate-300 border border-slate-800 cursor-pointer';
-      });
-
-    function setLeafletBasemap(key) {
-      if (!leafletMap || !esriBaseLayer || !ignBaseLayer) return;
+function setLeafletBasemap(key) {
+  if (!leafletMap || !esriBaseLayer || !ignBaseLayer) return;
       const validKey = BASEMAP_PROVIDERS[key] ? key : 'esriSat';
       state.basemap = validKey;
       const target = validKey === 'ignArgenmap' ? ignBaseLayer : esriBaseLayer;
